@@ -82,10 +82,10 @@ function saveDocuments() {
 function createWelcomeDocument() {
     return {
         id: 'doc_welcome',
-        title: 'Erste Schritte 📓',
+        title: 'Willkommen bei ZOE 📓',
         created: Date.now(),
         modified: Date.now(),
-        coverColor: '#2f80ed',
+        coverColor: '#385ea4',
         pages: [
             {
                 paperType: 'grid',
