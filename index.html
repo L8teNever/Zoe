@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>iPad NoteBook - GoodNotes Clone (Material You)</title>
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- IPAD SCROLL LOCK SPACER -->
+    <div id="spacer-treadmill" class="spacer-treadmill" style="display: none;"></div>
+
+    <!-- ----------------- VIEW 1: DASHBOARD VIEW ----------------- -->
+    <div id="dashboard-view" class="view-container">
+        <!-- Sidebar Navigation Rail (Desktop/Tablet) -->
+        <aside class="sidebar">
+            <div class="brand">
+                <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"></path>
+                </svg>
+                <span>GoodNotes MD3</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" onclick="selectSidebarTab('all', this)">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A9 9 0 0112 3v0a9 9 0 019 9v.75M2.25 12.75a9 9 0 001.5 5.062l.195.31c.365.579.998.924 1.684.924h12.742c.686 0 1.32-.345 1.685-.924l.195-.31a9 9 0 001.5-5.062M2.25 12.75h19.5M12 9.75v3m0 0v3m0-3h3m-3 0H9"></path>
+                    </svg>
+                    <span>Meine Dokumente</span>
+                </button>
+                
+                <button class="nav-item" onclick="selectSidebarTab('recent', this)">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Zuletzt geöffnet</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p>iPad NoteBook Clone</p>
+                <p style="opacity: 0.5;">v1.2.0 • Material You</p>
+            </div>
+        </aside>
+
+        <!-- Bottom Navigation Bar (Mobile View) -->
+        <nav class="bottom-nav">
+            <button class="bottom-nav-item active" onclick="selectSidebarTab('all', this)">
+                <div class="bottom-nav-icon-wrapper">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A9 9 0 0112 3v0a9 9 0 019 9v.75M2.25 12.75a9 9 0 001.5 5.062l.195.31c.365.579.998.924 1.684.924h12.742c.686 0 1.32-.345 1.685-.924l.195-.31a9 9 0 001.5-5.062M2.25 12.75h19.5M12 9.75v3m0 0v3m0-3h3m-3 0H9"></path>
+                    </svg>
+                </div>
+                <span>Dokumente</span>
+            </button>
+            
+            <button class="bottom-nav-item" onclick="selectSidebarTab('recent', this)">
+                <div class="bottom-nav-icon-wrapper">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <span>Zuletzt</span>
+            </button>
+        </nav>
+
+        <!-- Floating Action Button (FAB) (Mobile View) -->
+        <button class="btn-fab-mobile" onclick="openModal('newDoc')" title="Neues Dokument">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path>
+            </svg>
+        </button>
+
+        <!-- Main Workspace Library -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <!-- Search bar -->
+                <div class="search-bar">
+                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.602 10.602z"></path>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Dokumente durchsuchen...">
+                </div>
+                
+                <!-- Create Button (Desktop/Tablet) -->
+                <button class="btn-primary" onclick="openModal('newDoc')">
+                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path>
+                    </svg>
+                    Neues Notebook
+                </button>
+            </header>
+
+            <!-- Document Grid Scroll area -->
+            <div class="document-grid-container">
+                <h2 class="grid-title" id="library-title">Alle Dokumente</h2>
+                <div class="document-grid" id="document-grid">
+                    <!-- Dynamic Document Cards go here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ----------------- VIEW 2: EDITOR VIEW ----------------- -->
+    <div id="editor-view" class="view-container view-hidden">
+        <!-- Editor Header Navigation bar -->
+        <header class="editor-navbar">
+            <div class="nav-left">
+                <button class="btn-icon" onclick="closeEditor()" title="Speichern & Schließen">
+                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="nav-center" onclick="renameCurrentDoc()" title="Dokument umbenennen">
+                <div class="editor-title-container">
+                    <span class="editor-title" id="editor-title-text">Dokument Name</span>
+                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125"></path>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <!-- Page Navigator -->
+                <div class="pagination-controls">
+                    <button class="btn-icon" onclick="prevPage()" title="Vorherige Seite">
+                        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"></path>
+                        </svg>
+                    </button>
+                    <span class="page-indicator-text" id="page-indicator-text">Seite 1 / 1</span>
+                    <button class="btn-icon" onclick="nextPage()" title="Nächste Seite / Neue hinzufügen">
+                        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Export trigger -->
+                <button class="btn-icon" onclick="exportAsPNG()" title="Seite als PNG exportieren">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Canvas Area -->
+        <div class="canvas-container">
+            <div class="paper-shadow paper-grid">
+                <canvas id="paint-canvas"></canvas>
+            </div>
+        </div>
+
+        <!-- Sleek Floating Toolbar (Pen options / colors / templates / undoredo) -->
+        <div class="floating-toolbar">
+            <!-- Tools section -->
+            <div class="toolbar-section">
+                <!-- Fountain Pen -->
+                <button id="btn-tool-pen" class="btn-tool active" onclick="setTool('pen')" title="Füllfederhalter">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"></path>
+                    </svg>
+                </button>
+                <!-- Highlighter -->
+                <button id="btn-tool-highlighter" class="btn-tool" onclick="setTool('highlighter')" title="Highlighter">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122l9.37-9.37a2.25 2.25 0 113.182 3.182l-9.369 9.369a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897zm0 0L12.75 13.5M16 12l.75-.75"></path>
+                    </svg>
+                </button>
+                <!-- Eraser -->
+                <button id="btn-tool-eraser" class="btn-tool" onclick="setTool('eraser')" title="Radiergummi">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="toolbar-divider"></div>
+
+            <!-- Color Palette selection -->
+            <div class="toolbar-section color-palette">
+                <button class="btn-color active" style="background-color: #000000;" onclick="setColor('#000000')" data-color="#000000" title="Schwarz"></button>
+                <button class="btn-color" style="background-color: #007aff;" onclick="setColor('#007aff')" data-color="#007aff" title="Blau"></button>
+                <button class="btn-color" style="background-color: #ff3b30;" onclick="setColor('#ff3b30')" data-color="#ff3b30" title="Rot"></button>
+                <button class="btn-color" style="background-color: #34c759;" onclick="setColor('#34c759')" data-color="#34c759" title="Grün"></button>
+                
+                <!-- Custom Color Picker Circle -->
+                <div class="btn-color-picker-trigger" id="custom-color-picker-trigger" title="Eigene Farbe wählen">
+                    <input type="color" id="custom-color-picker" value="#7f00ff" oninput="handleCustomColorChange(event)">
+                </div>
+            </div>
+
+            <div class="toolbar-divider"></div>
+
+            <!-- Stroke Thickness -->
+            <div class="toolbar-section thickness-control">
+                <input type="range" id="thickness-slider" min="1" max="40" value="4" class="thickness-slider">
+                <span id="thickness-indicator" class="thickness-indicator">4px</span>
+            </div>
+
+            <div class="toolbar-divider"></div>
+
+            <!-- Templates & Actions -->
+            <div class="toolbar-section">
+                <!-- Paper templates -->
+                <div class="paper-dropdown">
+                    <button class="btn-tool" onclick="togglePaperDropdown(event)" title="Papiermuster ändern">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"></path>
+                        </svg>
+                    </button>
+                    <!-- Dropdown sub menu -->
+                    <div class="dropdown-menu" id="paper-dropdown-menu">
+                        <button class="dropdown-item" onclick="setPaper('blank')">⬜ Blanko</button>
+                        <button class="dropdown-item" onclick="setPaper('ruled')">＝ Liniert</button>
+                        <button class="dropdown-item" onclick="setPaper('grid')">田 Kariert</button>
+                    </div>
+                </div>
+
+                <!-- Undo -->
+                <button class="btn-tool" onclick="undo()" title="Rückgängig">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"></path>
+                    </svg>
+                </button>
+                <!-- Redo -->
+                <button class="btn-tool" onclick="redo()" title="Wiederholen">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l6-6m0 0l-6-6m6 6H9a6 6 0 000 12h3"></path>
+                    </svg>
+                </button>
+                <!-- Clear -->
+                <button class="btn-tool" style="color: var(--md-sys-color-error);" onclick="clearCanvas()" title="Seite leeren">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ----------------- CONTEXT MENU FOR CARDS ----------------- -->
+    <div class="context-menu" id="context-menu">
+        <button class="context-item" onclick="triggerRenameDocument()">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125"></path>
+            </svg>
+            Umbenennen
+        </button>
+        <button class="context-item delete" onclick="confirmDeleteDocument()">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"></path>
+            </svg>
+            Löschen
+        </button>
+    </div>
+
+    <!-- ----------------- MODAL: NEW DOCUMENT ----------------- -->
+    <div class="modal-overlay" id="new-doc-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Neues Dokument erstellen</h3>
+                <button class="modal-close" onclick="closeModal('new-doc-modal')">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Title input -->
+                <div class="form-group">
+                    <label for="new-doc-title">Titel</label>
+                    <input type="text" id="new-doc-title" class="form-input" placeholder="z. B. Chemie Vorlesung..." autocomplete="off">
+                </div>
+                
+                <!-- Cover color selector -->
+                <div class="form-group">
+                    <label>Cover Farbe</label>
+                    <div class="color-picker-grid">
+                        <div class="color-option selected" style="background-color: #385ea4;" data-color="#385ea4" onclick="selectCoverColor('#385ea4')"></div>
+                        <div class="color-option" style="background-color: #34c759;" data-color="#34c759" onclick="selectCoverColor('#34c759')"></div>
+                        <div class="color-option" style="background-color: #ff9500;" data-color="#ff9500" onclick="selectCoverColor('#ff9500')"></div>
+                        <div class="color-option" style="background-color: #ff2d55;" data-color="#ff2d55" onclick="selectCoverColor('#ff2d55')"></div>
+                        <div class="color-option" style="background-color: #5856d6;" data-color="#5856d6" onclick="selectCoverColor('#5856d6')"></div>
+                        <div class="color-option" style="background-color: #8e8e93;" data-color="#8e8e93" onclick="selectCoverColor('#8e8e93')"></div>
+                    </div>
+                </div>
+                
+                <!-- Paper pattern selector -->
+                <div class="form-group">
+                    <label>Papier Vorlage</label>
+                    <div class="paper-picker-grid">
+                        <div class="paper-option selected" data-paper="grid" onclick="selectPaperOption('grid')">
+                            <div class="paper-mini-preview paper-mini-grid"></div>
+                            <span>Kariert</span>
+                        </div>
+                        <div class="paper-option" data-paper="ruled" onclick="selectPaperOption('ruled')">
+                            <div class="paper-mini-preview paper-mini-ruled"></div>
+                            <span>Liniert</span>
+                        </div>
+                        <div class="paper-option" data-paper="blank" onclick="selectPaperOption('blank')">
+                            <div class="paper-mini-preview paper-mini-blank"></div>
+                            <span>Blanko</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('new-doc-modal')">Abbrechen</button>
+                <button class="btn-primary" onclick="submitCreateDocument()">Erstellen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ----------------- LOCK GESTURE OVERLAY ----------------- -->
+    <div class="lock-overlay" id="lock-overlay">
+        <div class="lock-overlay-content">
+            <div class="lock-overlay-icon">
+                <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5L12 3m0 0l7.5 7.5M12 3v18"></path>
+                </svg>
+            </div>
+            <h2>Fokus-Modus aktivieren ⚡</h2>
+            <p>Wische auf dem Bildschirm einmal kurz <strong>nach oben</strong>, um die Toolbars einzurasten und ein flüssiges Zeichnen ohne Ruckeln zu ermöglichen.</p>
+        </div>
+    </div>
+
+    <!-- ----------------- TOAST WIDGET ----------------- -->
+    <div class="toast" id="toast">
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <span id="toast-text">Erfolgreich gespeichert</span>
+    </div>
+
+    <!-- Core App Controller Script -->
+    <script src="app.js"></script>
+</body>
+</html>
